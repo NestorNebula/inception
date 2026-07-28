@@ -18,7 +18,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 
 	su www-data -s /bin/bash -c "wp db create"
 
-	su www-data -s /bin/bash -c "wp core install --url=\"https://nhoussie.42.fr\" --title=\"Inception\" --admin_user=\"$DB_ADMIN\" --admin_password=\"$DB_ADMIN_PASSWORD\" --admin-email=\"$DB_ADMIN_EMAIL\""
+	su www-data -s /bin/bash -c "wp core install --url=\"https://nhoussie.42.fr\" --title=\"Inception\" --admin_user=\"$DB_ADMIN\" --admin_password=\"$DB_ADMIN_PASSWORD\" --admin_email=\"$DB_ADMIN_EMAIL\""
 fi
 
 exec php-fpm8.2 -F
