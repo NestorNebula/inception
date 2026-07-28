@@ -1,0 +1,74 @@
+services:
+  mariadb:
+    build:
+      context: ./requirements/mariadb
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_ADMIN_FILE: /run/secrets/db_admin
+      DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping" ]
+      interval: 3s
+      timeout: 5s
+      retries: 5
+    secrets:
+      - db_admin
+      - db_admin_password
+    volumes:
+      - db_data:/var/lib/mysql
+  nginx:
+    build:
+      context: ./requirements/nginx
+    depends_on:
+      - wordpress
+    ports:
+      - "443:443"
+    volumes:
+      - wp_data:/var/www/html
+  wordpress:
+    build:
+      context: ./requirements/wordpress
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_ADMIN_FILE: /run/secrets/db_admin
+      DB_ADMIN_EMAIL_FILE: /run/secrets/db_admin_email
+      DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
+      DB_USER_FILE: /run/secrets/db_user
+      DB_USER_PASSWORD_FILE: /run/secrets/db_user_password
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    secrets:
+      - db_admin
+      - db_admin_email
+      - db_admin_password
+      - db_user
+      - db_user_password
+    volumes:
+      - wp_data:/var/www/html
+
+secrets:
+  db_admin:
+    file: ../secrets/db_admin.txt
+  db_admin_email:
+    file: ../secrets/db_admin_email.txt
+  db_admin_password:
+    file: ../secrets/db_admin_password.txt
+  db_user:
+    file: ../secrets/db_user.txt
+  db_user_password:
+    file: ../secrets/db_user_password.txt
+
+volumes:
+  db_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: ${HOME}/data/db_data
+  wp_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: ${HOME}/data/wp_data
