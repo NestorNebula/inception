@@ -20,4 +20,4 @@ EOF
 	mariadb-admin shutdown
 fi
 
-exec mariadbd --user=mysql
+exec mariadbd --user=mysql --bind-address=0.0.0.0
