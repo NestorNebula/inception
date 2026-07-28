@@ -1,11 +1,11 @@
 #!/usr/bin/bash
 
 DB_NAME="${DB_NAME}"
-DB_ADMIN_USER="${DB_ADMIN_USER}"
-DB_USER="${DB_USER}"
-DB_ADMIN_EMAIL="${DB_ADMIN_EMAIL}"
-DB_ADMIN_PASSWORD="${DB_ADMIN_PASSWORD}"
-DB_PASSWORD="${DB_PASSWORD}"
+DB_ADMIN="$(cat $DB_ADMIN_FILE)"
+DB_USER="$(cat $DB_USER_FILE)"
+DB_ADMIN_EMAIL="$(cat $DB_ADMIN_EMAIL_FILE)"
+DB_ADMIN_PASSWORD="$(cat $DB_ADMIN_PASSWORD_FILE)"
+DB_USER_PASSWORD="$(cat $DB_USER_PASSWORD_FILE)"
 
 if [ ! -f /var/www/html/wp-config.php ]; then
 	mkdir -p /var/www/html
