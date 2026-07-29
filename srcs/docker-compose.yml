@@ -2,10 +2,12 @@ services:
   mariadb:
     build:
       context: ./requirements/mariadb
+    container_name: mariadb
     environment:
       DB_NAME: ${DB_NAME}
       DB_ADMIN_FILE: /run/secrets/db_admin
       DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
+    image: mariadb
     healthcheck:
       test: ["CMD", "mariadb-admin", "ping" ]
       interval: 3s
@@ -24,10 +26,12 @@ services:
       args:
         DOMAIN_NAME: ${DOMAIN_NAME}
       context: ./requirements/nginx
+    container_name: nginx
     depends_on:
       - wordpress
     environment:
       DOMAIN_NAME: ${DOMAIN_NAME}
+    image: nginx
     networks:
       - inception_net
     ports:
@@ -38,6 +42,7 @@ services:
   wordpress:
     build:
       context: ./requirements/wordpress
+    container_name: wordpress
     environment:
       DB_NAME: ${DB_NAME}
       DOMAIN_NAME: ${DOMAIN_NAME}
@@ -51,6 +56,7 @@ services:
     depends_on:
       mariadb:
         condition: service_healthy
+    image: wordpress
     networks:
       - inception_net
     secrets:
