@@ -6,7 +6,8 @@ RUN apt update && \
 RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && \
 	php wp-cli.phar --info && \
 	chmod +x wp-cli.phar && \
-	mv wp-cli.phar /usr/local/bin/wp
+	mv wp-cli.phar /usr/local/bin/wp && \
+	sed -i 's/\/run\/php\/php8.2-fpm.sock/0.0.0.0:9000/' /etc/php/8.2/fpm/pool.d/www.conf
 
 COPY ./entrypoint.sh ./entrypoint.sh
 
