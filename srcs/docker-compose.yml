@@ -40,6 +40,7 @@ services:
       DB_ADMIN_EMAIL_FILE: /run/secrets/db_admin_email
       DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
       DB_USER_FILE: /run/secrets/db_user
+      DB_USER_EMAIL_FILE: /run/secrets/db_user_email
       DB_USER_PASSWORD_FILE: /run/secrets/db_user_password
     depends_on:
       mariadb:
@@ -51,6 +52,7 @@ services:
       - db_admin_email
       - db_admin_password
       - db_user
+      - db_user_email
       - db_user_password
     restart: unless-stopped
     volumes:
@@ -65,6 +67,8 @@ secrets:
     file: ../secrets/db_admin_password.txt
   db_user:
     file: ../secrets/db_user.txt
+  db_user_email:
+    file: ../secrets/db_user_email.txt
   db_user_password:
     file: ../secrets/db_user_password.txt
 
