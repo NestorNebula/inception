@@ -11,6 +11,8 @@ services:
       interval: 3s
       timeout: 5s
       retries: 5
+    networks:
+      - inception_net
     secrets:
       - db_admin
       - db_admin_password
@@ -21,6 +23,8 @@ services:
       context: ./requirements/nginx
     depends_on:
       - wordpress
+    networks:
+      - inception_net
     ports:
       - "443:443"
     volumes:
@@ -38,6 +42,8 @@ services:
     depends_on:
       mariadb:
         condition: service_healthy
+    networks:
+      - inception_net
     secrets:
       - db_admin
       - db_admin_email
@@ -72,3 +78,7 @@ volumes:
       type: 'none'
       o: 'bind'
       device: ${HOME}/data/wp_data
+
+networks:
+  inception_net:
+    driver: bridge
