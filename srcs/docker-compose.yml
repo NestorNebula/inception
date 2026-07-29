@@ -21,9 +21,13 @@ services:
       - db_data:/var/lib/mysql
   nginx:
     build:
+      args:
+        DOMAIN_NAME: ${DOMAIN_NAME}
       context: ./requirements/nginx
     depends_on:
       - wordpress
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
     networks:
       - inception_net
     ports:
@@ -36,6 +40,8 @@ services:
       context: ./requirements/wordpress
     environment:
       DB_NAME: ${DB_NAME}
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      WP_TITLE: ${WP_TITLE}
       DB_ADMIN_FILE: /run/secrets/db_admin
       DB_ADMIN_EMAIL_FILE: /run/secrets/db_admin_email
       DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
