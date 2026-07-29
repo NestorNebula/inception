@@ -1,0 +1,71 @@
+DC = docker compose
+
+DCF = -f srcs/docker-compose.yml
+
+ENV_FILE = ./srcs/.env
+
+VOLUMES_DIR = $(HOME)/data
+DB_VOLUME= $(VOLUMES_DIR)/db_data
+WP_VOLUME= $(VOLUMES_DIR)/wp_data
+
+all:
+	@$(call setup_host)
+	@$(call setup_volume,$(DB_VOLUME))
+	@$(call setup_volume,$(WP_VOLUME))
+	@$(MAKE) up
+
+build:
+	$(DC) $(DCF) build $(ARGS)
+
+up:
+	$(DC) $(DCF) up -d --build $(ARGS)
+
+start:
+	$(DC) $(DCF) start $(ARGS)
+
+stop:
+	$(DC) $(DCF) stop $(ARGS)
+
+down:
+	$(DC) $(DCF) down --remove-orphans $(ARGS)
+
+logs:
+	$(DC) $(DCF) logs
+
+clean:
+	@$(MAKE) down
+
+fclean:
+	$(DC) $(DCF) down --remove-orphans --rmi="all" --volumes
+	@$(call remove_volume,$(DB_VOLUME))
+	@$(call remove_volume,$(WP_VOLUME))
+
+re: fclean all
+
+define setup_host
+	$(eval DOMAIN_NAME = $(shell grep DOMAIN_NAME= ${ENV_FILE} | sed "s/DOMAIN_NAME=//"))
+	if [ -z $(DOMAIN_NAME) ]; then\
+		echo "Domain name not found in .env file.";\
+		exit;\
+	fi
+	if [ "$(shell grep $(DOMAIN_NAME) /etc/hosts)" ]; then\
+		echo "Domain name already setup.";\
+	elif [ -w /etc/hosts ]; then\
+		echo "127.0.0.1 $(DOMAIN_NAME) www.$(DOMAIN_NAME)" >> /etc/hosts;\
+	else\
+		echo "Can't set DOMAIN_NAME. You will have to use localhost.";\
+	fi
+endef
+
+define setup_volume
+	if [ ! -d "$(1)" ]; then\
+		rm -rf "$(1)";\
+		mkdir -p "$(1)";\
+	fi
+endef
+
+define remove_volume
+	if [ -w "$(VOLUMES_DIR)" ] && [ -w "$(1)" ]; then\
+		rm -rf "$(1)";\
+	fi
+endef
