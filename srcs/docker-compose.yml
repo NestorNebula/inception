@@ -16,6 +16,7 @@ services:
     secrets:
       - db_admin
       - db_admin_password
+    restart: unless-stopped
     volumes:
       - db_data:/var/lib/mysql
   nginx:
@@ -27,6 +28,7 @@ services:
       - inception_net
     ports:
       - "443:443"
+    restart: unless-stopped
     volumes:
       - wp_data:/var/www/html
   wordpress:
@@ -50,6 +52,7 @@ services:
       - db_admin_password
       - db_user
       - db_user_password
+    restart: unless-stopped
     volumes:
       - wp_data:/var/www/html
 
