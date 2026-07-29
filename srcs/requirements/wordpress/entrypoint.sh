@@ -4,6 +4,7 @@ DB_NAME="${DB_NAME}"
 DB_ADMIN="$(cat $DB_ADMIN_FILE)"
 DB_USER="$(cat $DB_USER_FILE)"
 DB_ADMIN_EMAIL="$(cat $DB_ADMIN_EMAIL_FILE)"
+DB_USER_EMAIL="$(cat $DB_USER_EMAIL_FILE)"
 DB_ADMIN_PASSWORD="$(cat $DB_ADMIN_PASSWORD_FILE)"
 DB_USER_PASSWORD="$(cat $DB_USER_PASSWORD_FILE)"
 
@@ -19,6 +20,8 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 	su www-data -s /bin/bash -c "wp db create"
 
 	su www-data -s /bin/bash -c "wp core install --url=\"https://nhoussie.42.fr\" --title=\"Inception\" --admin_user=\"$DB_ADMIN\" --admin_password=\"$DB_ADMIN_PASSWORD\" --admin_email=\"$DB_ADMIN_EMAIL\""
+
+	su www-data -s /bin/bash -c "wp user create \"$DB_USER\"  \"$DB_USER_EMAIL\" --user_pass=\"$DB_USER_PASSWORD\""
 fi
 
 exec php-fpm8.2 -F
