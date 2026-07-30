@@ -6,6 +6,7 @@ services:
       DB_NAME: ${DB_NAME}
       DB_ADMIN_FILE: /run/secrets/db_admin
       DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
+      DB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
     image: mariadb
     healthcheck:
       test: ["CMD", "mariadb-admin", "ping" ]
@@ -17,6 +18,7 @@ services:
     secrets:
       - db_admin
       - db_admin_password
+      - db_root_password
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/mysql
@@ -44,12 +46,12 @@ services:
       DB_NAME: ${DB_NAME}
       DOMAIN_NAME: ${DOMAIN_NAME}
       WP_TITLE: ${WP_TITLE}
-      DB_ADMIN_FILE: /run/secrets/db_admin
-      DB_ADMIN_EMAIL_FILE: /run/secrets/db_admin_email
-      DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
-      DB_USER_FILE: /run/secrets/db_user
-      DB_USER_EMAIL_FILE: /run/secrets/db_user_email
-      DB_USER_PASSWORD_FILE: /run/secrets/db_user_password
+      WP_ADMIN_FILE: /run/secrets/wp_admin
+      WP_ADMIN_EMAIL_FILE: /run/secrets/wp_admin_email
+      WP_ADMIN_PASSWORD_FILE: /run/secrets/wp_admin_password
+      WP_USER_FILE: /run/secrets/wp_user
+      WP_USER_EMAIL_FILE: /run/secrets/wp_user_email
+      WP_USER_PASSWORD_FILE: /run/secrets/wp_user_password
     depends_on:
       mariadb:
         condition: service_healthy
@@ -57,29 +59,35 @@ services:
     networks:
       - inception_net
     secrets:
-      - db_admin
-      - db_admin_email
-      - db_admin_password
-      - db_user
-      - db_user_email
-      - db_user_password
+      - wp_admin
+      - wp_admin_email
+      - wp_admin_password
+      - wp_user
+      - wp_user_email
+      - wp_user_password
     restart: unless-stopped
     volumes:
       - wp_data:/var/www/html
 
 secrets:
   db_admin:
-    file: ../secrets/db_admin.txt
-  db_admin_email:
-    file: ../secrets/db_admin_email.txt
+    file: ../secrets/wp_admin.txt
   db_admin_password:
-    file: ../secrets/db_admin_password.txt
-  db_user:
-    file: ../secrets/db_user.txt
-  db_user_email:
-    file: ../secrets/db_user_email.txt
-  db_user_password:
-    file: ../secrets/db_user_password.txt
+    file: ../secrets/wp_admin_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  wp_admin:
+    file: ../secrets/wp_admin.txt
+  wp_admin_email:
+    file: ../secrets/wp_admin_email.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
+  wp_user:
+    file: ../secrets/wp_user.txt
+  wp_user_email:
+    file: ../secrets/wp_user_email.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
 
 volumes:
   db_data:
