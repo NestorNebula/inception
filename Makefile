@@ -4,11 +4,14 @@ DCF = -f srcs/docker-compose.yml
 
 ENV_FILE = ./srcs/.env
 
+SECRETS_DIR = ./secrets
+
 VOLUMES_DIR = $(HOME)/data
 DB_VOLUME= $(VOLUMES_DIR)/db_data
 WP_VOLUME= $(VOLUMES_DIR)/wp_data
 
 all:
+	@$(call setup_env)
 	@$(call setup_host)
 	@$(call setup_volume,$(DB_VOLUME))
 	@$(call setup_volume,$(WP_VOLUME))
@@ -39,11 +42,16 @@ fclean:
 	$(DC) $(DCF) down --remove-orphans --rmi="all" --volumes
 	@$(call remove_volume,$(DB_VOLUME))
 	@$(call remove_volume,$(WP_VOLUME))
+	rm -rf $(ENV_FILE) $(SECRETS_DIR)
 
 re: fclean all
 
 define setup_host
-	$(eval DOMAIN_NAME = $(shell grep DOMAIN_NAME= ${ENV_FILE} | sed "s/DOMAIN_NAME=//"))
+	if [ ! -f $(ENV_FILE) ] || [ ! -d $(SECRETS_DIR) ]; then\
+		echo "Secrets files not available. Exiting.";\
+		exit 1;\
+	fi
+	$(eval DOMAIN_NAME = ""$(shell grep DOMAIN_NAME= ${ENV_FILE} | sed "s/DOMAIN_NAME=//"))
 	if [ -z $(DOMAIN_NAME) ]; then\
 		echo "Domain name not found in .env file.";\
 		exit;\
@@ -68,4 +76,9 @@ define remove_volume
 	if [ -w "$(VOLUMES_DIR)" ] && [ -w "$(1)" ]; then\
 		rm -rf "$(1)";\
 	fi
+endef
+
+define setup_env
+	$(eval $(shell test -f ~/.env && cp ~/.env ./srcs/.env))
+	$(eval $(shell test -f ~/.env && cp -r ~/secrets ./secrets))
 endef
