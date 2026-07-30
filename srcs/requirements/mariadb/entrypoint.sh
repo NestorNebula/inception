@@ -1,8 +1,9 @@
 #! /usr/bin/bash
 
 DB_NAME="${DB_NAME}"
-DB_ADMIN="$(cat $DB_ADMIN_FILE)"
-DB_ADMIN_PASSWORD="$(cat $DB_ADMIN_PASSWORD_FILE)"
+DB_ADMIN="$(cat "${DB_ADMIN_FILE}")"
+DB_ADMIN_PASSWORD="$(cat "${DB_ADMIN_PASSWORD_FILE}")"
+DB_ROOT_PASSWORD="$(cat "${DB_ROOT_PASSWORD_FILE}")"
 
 if [ ! -d /var/lib/mysql/"$DB_NAME" ]; then
 	mariadb-install-db
@@ -12,7 +13,7 @@ if [ ! -d /var/lib/mysql/"$DB_NAME" ]; then
 	mariadb-admin ping --wait=30 || { echo "MariaDB server unable to start."; exit 1; }
 
 	mariadb --user=root << EOF
-	SET PASSWORD FOR 'root'@'localhost' = PASSWORD('${DB_ADMIN_PASSWORD}');
+	SET PASSWORD FOR 'root'@'localhost' = PASSWORD('${DB_ROOT_PASSWORD}');
 	DELETE FROM mysql.user WHERE User='';
 	DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');
 	DROP DATABASE IF EXISTS test;
