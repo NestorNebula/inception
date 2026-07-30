@@ -12,6 +12,12 @@ if [ ! -d /var/lib/mysql/"$DB_NAME" ]; then
 	mariadb-admin ping --wait=30 || { echo "MariaDB server unable to start."; exit 1; }
 
 	mariadb --user=root << EOF
+	SET PASSWORD FOR 'root'@'localhost' = PASSWORD('${DB_ADMIN_PASSWORD}');
+	DELETE FROM mysql.user WHERE User='';
+	DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost', '127.0.0.1', '::1');
+	DROP DATABASE IF EXISTS test;
+	DELETE FROM mysql.db WHERE Db='test' OR Db='test\\_%';
+	FLUSH PRIVILEGES;
 	CREATE DATABASE IF NOT EXISTS $DB_NAME;
 	GRANT ALL ON $DB_NAME.* TO '$DB_ADMIN'@'%' IDENTIFIED BY  '$DB_ADMIN_PASSWORD';
 	exit
