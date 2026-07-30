@@ -82,3 +82,5 @@ define setup_env
 	$(eval $(shell test -f ~/.env && cp ~/.env ./srcs/.env))
 	$(eval $(shell test -f ~/.env && cp -r ~/secrets ./secrets))
 endef
+
+.PHONY: all build up start stop down logs clean fclean re
