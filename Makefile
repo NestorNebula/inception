@@ -12,7 +12,6 @@ WP_VOLUME= $(VOLUMES_DIR)/wp_data
 
 all:
 	@$(call setup_env)
-	@$(call setup_host)
 	@$(call setup_volume,$(DB_VOLUME))
 	@$(call setup_volume,$(WP_VOLUME))
 	@$(MAKE) up
@@ -45,6 +44,9 @@ fclean:
 	rm -rf $(ENV_FILE) $(SECRETS_DIR)
 
 re: fclean all
+
+host:
+	@$(call setup_host)
 
 define setup_host
 	if [ ! -f $(ENV_FILE) ] || [ ! -d $(SECRETS_DIR) ]; then\
@@ -83,4 +85,4 @@ define setup_env
 	$(eval $(shell test -f ~/.env && cp -r ~/secrets ./secrets))
 endef
 
-.PHONY: all build up start stop down logs clean fclean re
+.PHONY: all build up start stop down logs clean fclean re host
