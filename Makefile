@@ -10,10 +10,8 @@ VOLUMES_DIR = $(HOME)/data
 DB_VOLUME= $(VOLUMES_DIR)/db_data
 WP_VOLUME= $(VOLUMES_DIR)/wp_data
 
-all:
-	@$(call setup_env)
-	@$(call setup_volume,$(DB_VOLUME))
-	@$(call setup_volume,$(WP_VOLUME))
+all: setup
+	@$(call check_requirements)
 	@$(MAKE) up
 
 build:
@@ -45,25 +43,32 @@ fclean:
 
 re: fclean all
 
-host:
-	@$(call setup_host)
+setup:
+	@$(call setup_env)
+	@$(call setup_volume,$(DB_VOLUME))
+	@$(call setup_volume,$(WP_VOLUME))
 
-define setup_host
+define check_requirements
+	if ! command -v docker >/dev/null 2>&1; then\
+		echo "docker not installed.";\
+		exit 1;\
+	fi
+	if ! docker compose version >/dev/null 2>&1; then\
+		echo "docker compose not installed.";\
+		exit 1;\
+	fi
 	if [ ! -f $(ENV_FILE) ] || [ ! -d $(SECRETS_DIR) ]; then\
-		echo "Secrets files not available. Exiting.";\
+		echo "Secrets files not available.";\
 		exit 1;\
 	fi
 	$(eval DOMAIN_NAME = ""$(shell grep DOMAIN_NAME= ${ENV_FILE} | sed "s/DOMAIN_NAME=//"))
 	if [ -z $(DOMAIN_NAME) ]; then\
 		echo "Domain name not found in .env file.";\
-		exit;\
+		exit 1;\
 	fi
-	if [ "$(shell grep $(DOMAIN_NAME) /etc/hosts)" ]; then\
-		echo "Domain name already setup.";\
-	elif [ -w /etc/hosts ]; then\
-		echo "127.0.0.1 $(DOMAIN_NAME) www.$(DOMAIN_NAME)" >> /etc/hosts;\
-	else\
-		echo "Can't set DOMAIN_NAME. You will have to use localhost.";\
+	if [ ! "$(shell grep $(DOMAIN_NAME) /etc/hosts)" ]; then\
+		echo "DOMAIN_NAME not set in /etc/hosts.";\
+		exit 1;\
 	fi
 endef
 
@@ -85,4 +90,4 @@ define setup_env
 	$(eval $(shell test -f ~/.env && cp -r ~/secrets ./secrets))
 endef
 
-.PHONY: all build up start stop down logs clean fclean re host
+.PHONY: all build up start stop down logs clean fclean re setup
