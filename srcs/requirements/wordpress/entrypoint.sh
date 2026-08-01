@@ -4,6 +4,8 @@ DB_NAME="${DB_NAME}"
 DOMAIN_NAME="${DOMAIN_NAME}"
 WP_TITLE="${WP_TITLE}"
 
+DB_ADMIN="$(cat "$DB_ADMIN_FILE")"
+DB_ADMIN_PASSWORD="$(cat "${DB_ADMIN_PASSWORD_FILE}")"
 WP_ADMIN="$(cat "$WP_ADMIN_FILE")"
 WP_USER="$(cat "$WP_USER_FILE")"
 WP_ADMIN_EMAIL="$(cat "${WP_ADMIN_EMAIL_FILE}")"
@@ -18,7 +20,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 
 	su www-data -s /bin/bash -c "wp core download"
 
-	su www-data -s /bin/bash -c "wp config create --dbname=\"$DB_NAME\" --dbuser=\"$WP_ADMIN\" --dbpass=\"$WP_ADMIN_PASSWORD\" --dbhost=mariadb"
+	su www-data -s /bin/bash -c "wp config create --dbname=\"$DB_NAME\" --dbuser=\"$DB_ADMIN\" --dbpass=\"$DB_ADMIN_PASSWORD\" --dbhost=mariadb"
 
 	su www-data -s /bin/bash -c "wp db create"
 
