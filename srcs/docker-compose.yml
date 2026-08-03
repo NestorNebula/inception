@@ -9,7 +9,7 @@ services:
       DB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
     image: mariadb
     healthcheck:
-      test: ["CMD", "mariadb-admin", "ping" ]
+      test: ["CMD-SHELL", "sh", "-c", "mariadb-admin", "ping", "--user=root", "--password=$$(cat $$(DB_ROOT_PASSWORD_FILE))" ]
       interval: 3s
       timeout: 5s
       retries: 5
