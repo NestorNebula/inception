@@ -39,6 +39,18 @@ services:
     restart: unless-stopped
     volumes:
       - wp_data:/var/www/html
+  redis:
+    build:
+      context: ./bonus/redis
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    image: redis
+    networks:
+      - inception_net
+    restart: unless-stopped
   wordpress:
     build:
       context: ./requirements/wordpress
@@ -56,6 +68,8 @@ services:
       WP_USER_PASSWORD_FILE: /run/secrets/wp_user_password
     depends_on:
       mariadb:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     image: wordpress
     networks:
