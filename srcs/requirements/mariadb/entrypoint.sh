@@ -19,7 +19,6 @@ if [ ! -d /var/lib/mysql/"$DB_NAME" ]; then
 	FLUSH PRIVILEGES;
 	CREATE DATABASE IF NOT EXISTS $DB_NAME;
 	GRANT ALL ON $DB_NAME.* TO '$DB_ADMIN'@'%' IDENTIFIED BY  '$DB_ADMIN_PASSWORD';
-	exit
 EOF
 
 	exec mariadbd --init-file="$INIT_FILE" --user=mysql --bind-address=0.0.0.0
