@@ -1,5 +1,7 @@
 #! /usr/bin/bash
 
+set -euo pipefail
+
 DB_NAME="${DB_NAME}"
 DB_ADMIN="$(cat "${DB_ADMIN_FILE}")"
 DB_ADMIN_PASSWORD="$(cat "${DB_ADMIN_PASSWORD_FILE}")"

@@ -1,5 +1,7 @@
 #!/usr/bin/bash
 
+set -euo pipefail
+
 DB_NAME="${DB_NAME}"
 DOMAIN_NAME="${DOMAIN_NAME}"
 WP_TITLE="${WP_TITLE}"
