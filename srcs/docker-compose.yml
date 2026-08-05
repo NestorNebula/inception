@@ -118,6 +118,10 @@ secrets:
     file: ../secrets/db_admin_password.txt
   db_root_password:
     file: ../secrets/db_root_password.txt
+  ftp_user:
+    file: ../secrets/ftp_user.txt
+  ftp_password:
+    file: ../secrets/ftp_password.txt
   wp_admin:
     file: ../secrets/wp_admin.txt
   wp_admin_email:
