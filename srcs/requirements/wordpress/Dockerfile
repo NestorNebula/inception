@@ -9,6 +9,12 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
 	mv wp-cli.phar /usr/local/bin/wp && \
 	sed -i 's/\/run\/php\/php8.2-fpm.sock/0.0.0.0:9000/' /etc/php/8.2/fpm/pool.d/www.conf
 
+ARG USER_ID
+ARG GROUP_ID
+
+RUN groupmod -g ${GROUP_ID} www-data && \
+	usermod -u ${USER_ID} www-data
+
 COPY ./entrypoint.sh ./entrypoint.sh
 
 RUN chmod +x ./entrypoint.sh
