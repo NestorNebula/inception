@@ -15,10 +15,10 @@ WP_USER_EMAIL="$(cat "${WP_USER_EMAIL_FILE}")"
 WP_ADMIN_PASSWORD="$(cat "${WP_ADMIN_PASSWORD_FILE}")"
 WP_USER_PASSWORD="$(cat "${WP_USER_PASSWORD_FILE}")"
 
-if [ ! -f /var/www/html/wp-config.php ]; then
-	mkdir -p /var/www/html
+if [ ! -f /var/www/wordpress/wp-config.php ]; then
+	mkdir -p /var/www/wordpress
 	chown -R www-data:www-data /var/www
-	cd /var/www/html
+	cd /var/www/wordpress
 
 	su www-data -s /bin/bash -c "wp core download"
 
