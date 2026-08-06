@@ -63,6 +63,7 @@ services:
     restart: unless-stopped
     volumes:
       - wp_data:/var/www/wordpress
+      - static_ws_data:/var/www/static-website
   redis:
     build:
       context: ./bonus/redis
@@ -75,6 +76,21 @@ services:
     networks:
       - inception_net
     restart: unless-stopped
+  static-website:
+    build:
+      args:
+        USER_ID: ${USER_ID}
+        GROUP_ID: ${GROUP_ID}
+      context: ./bonus/static-website
+    image: static-website
+    environment:
+      USER_ID: ${USER_ID}
+      GROUP_ID: ${GROUP_ID}
+    networks:
+      - inception_net
+    restart: on-failure
+    volumes:
+      - static_ws_data:/home/static_ws_user/static-website
   wordpress:
     build:
       args:
@@ -153,6 +169,12 @@ volumes:
       type: 'none'
       o: 'bind'
       device: ${HOME}/data/wp_data
+  static_ws_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: ${HOME}/data/static_ws_data
 
 networks:
   inception_net:
