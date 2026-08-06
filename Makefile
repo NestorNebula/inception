@@ -9,6 +9,7 @@ SECRETS_DIR = ./secrets
 VOLUMES_DIR = $(HOME)/data
 DB_VOLUME= $(VOLUMES_DIR)/db_data
 WP_VOLUME= $(VOLUMES_DIR)/wp_data
+STATIC_WS_VOLUME = $(VOLUMES_DIR)/static_ws_data
 
 all: setup
 	@$(call check_requirements)
@@ -39,6 +40,7 @@ fclean:
 	$(DC) $(DCF) down --remove-orphans --rmi="all" --volumes
 	@$(call remove_volume,$(DB_VOLUME))
 	@$(call remove_volume,$(WP_VOLUME))
+	@$(call remove_volume,$(STATIC_WS_VOLUME))
 	rm -rf $(ENV_FILE) $(SECRETS_DIR)
 
 re: fclean all
@@ -47,6 +49,7 @@ setup:
 	@$(call setup_env)
 	@$(call setup_volume,$(DB_VOLUME))
 	@$(call setup_volume,$(WP_VOLUME))
+	@$(call setup_volume,$(STATIC_WS_VOLUME))
 
 define check_requirements
 	if ! command -v docker >/dev/null 2>&1; then\
