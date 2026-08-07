@@ -1,8 +1,9 @@
 class Project {
-	constructor(name, date, description, link) {
+	constructor(name, date, description, category, link) {
 		this.name = name;
 		this.date = date;
 		this.description = description;
+		this.category = category;
 		this.link = link;
 	}
 }
@@ -16,6 +17,7 @@ function setupProjects() {
 			"Libft",
 			"November 2025",
 			"Reimplementations of libc functions",
+			"m0",
 			github + "libft",
 		),
 	);
@@ -24,6 +26,7 @@ function setupProjects() {
 			"ft_printf",
 			"November 2025",
 			"Reimplementaion of the printf C function",
+			"m1",
 			github + "ft_printf",
 		),
 	);
@@ -32,6 +35,7 @@ function setupProjects() {
 			"get_next_line",
 			"November 2025",
 			"Reimplementation of the getline function",
+			"m1",
 			github + "get_next_line",
 		),
 	);
@@ -40,6 +44,7 @@ function setupProjects() {
 			"Born2BeRoot",
 			"December 2025",
 			"Creation of a Virtual Machine",
+			"m1",
 			github + "born2beroot",
 		),
 	);
@@ -48,6 +53,7 @@ function setupProjects() {
 			"So Long",
 			"January 2026",
 			"2D Game with MiniLibX",
+			"m2",
 			github + github + "so_long",
 		),
 	);
@@ -56,6 +62,7 @@ function setupProjects() {
 			"push_swap",
 			"January 2026",
 			"Stack sorting algorithm",
+			"m2",
 			github + "push_swap",
 		),
 	);
@@ -64,6 +71,7 @@ function setupProjects() {
 			"pipex",
 			"January 2026",
 			"Implementation of UNIX pipe mechanism",
+			"m2",
 			github + "pipex",
 		),
 	);
@@ -72,6 +80,7 @@ function setupProjects() {
 			"minishell",
 			"March 2026",
 			"Simple shell program (with cmonmire)",
+			"m3",
 			github + "minishell",
 		),
 	);
@@ -80,6 +89,7 @@ function setupProjects() {
 			"Philosophers",
 			"March 2026",
 			"Learning threads with the Dining Philosophers problem",
+			"m3",
 			github + "philosophers",
 		),
 	);
@@ -88,6 +98,7 @@ function setupProjects() {
 			"NetPractice",
 			"April 2026",
 			"Introduction to computer networking",
+			"m4",
 			github + "netpractice",
 		),
 	);
@@ -96,6 +107,7 @@ function setupProjects() {
 			"cub3d",
 			"May 2026",
 			"3D Game with Minilibx (with cmonmire)",
+			"m4",
 			github + "cub3d",
 		),
 	);
@@ -120,10 +132,19 @@ function displayProject(project) {
 	const link = document.getElementById("project-link");
 
 	if (!name || !date || !description || !link) return;
-	name.textContent = project.name;
-	date.textContent = project.date;
-	description.textContent = project.description;
-	link.href = project.link;
+	if (name.textContent == project.name) {
+		name.textContent = "";
+		date.textContent = "";
+		description.textContent = "";
+		link.href = "";
+		link.className = "disabled";
+	} else {
+		name.textContent = project.name;
+		date.textContent = project.date;
+		description.textContent = project.description;
+		link.href = project.link;
+		link.className = project.category;
+	}
 }
 
 setupProjects();
