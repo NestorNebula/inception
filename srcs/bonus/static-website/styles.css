@@ -58,6 +58,7 @@ button:hover {
 
 body {
 	display: grid;
+	gap: 2.5rem;
 	min-height: 100vh;
 	font-size: 1.5rem;
 }
@@ -91,9 +92,27 @@ main {
 	align-items: center;
 	text-decoration: none;
 	color: white;
-	background-color: black;
 	border-radius: 2rem;
 	padding: 2rem;
+	transition: transform 0.25s ease-in;
+}
+
+#project-link:hover {
+	transform: scale(1.10);
+}
+
+#project-link.disabled {
+	display: none;
+}
+
+#project-name {
+	text-transform: uppercase;
+	font-weight: bold;
+}
+
+#project-date {
+	font-style: italic;
+	font-weight: lighter;
 }
 
 #project-description {
