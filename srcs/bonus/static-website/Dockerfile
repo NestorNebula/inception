@@ -10,7 +10,7 @@ RUN groupadd --gid ${GROUP_ID} static_ws_user && \
 	mkdir -p /home/static_ws_user/static-website && \
 	chown -R static_ws_user:static_ws_user /home/static_ws_user
 
-COPY ./index.html ./index.html
+COPY [ "./index.html", "./styles.css", "./script.js", "./github.svg", "/home/static_ws_user/files/" ]
 
 COPY ./entrypoint.sh ./entrypoint.sh
 
