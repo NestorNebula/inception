@@ -54,7 +54,7 @@ function setupProjects() {
 			"January 2026",
 			"2D Game with MiniLibX",
 			"m2",
-			github + github + "so_long",
+			github + "so_long",
 		),
 	);
 	projects.push(
