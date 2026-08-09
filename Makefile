@@ -10,6 +10,7 @@ VOLUMES_DIR = $(HOME)/data
 DB_VOLUME= $(VOLUMES_DIR)/db_data
 WP_VOLUME= $(VOLUMES_DIR)/wp_data
 STATIC_WS_VOLUME = $(VOLUMES_DIR)/static_ws_data
+ADMINER_VOLUME = $(VOLUMES_DIR)/adminer_data
 
 all: setup
 	@$(call check_requirements)
@@ -41,6 +42,7 @@ fclean:
 	@$(call remove_volume,$(DB_VOLUME))
 	@$(call remove_volume,$(WP_VOLUME))
 	@$(call remove_volume,$(STATIC_WS_VOLUME))
+	@$(call remove_volume,$(ADMINER_VOLUME))
 	rm -rf $(ENV_FILE) $(SECRETS_DIR)
 
 re: fclean all
@@ -50,6 +52,7 @@ setup:
 	@$(call setup_volume,$(DB_VOLUME))
 	@$(call setup_volume,$(WP_VOLUME))
 	@$(call setup_volume,$(STATIC_WS_VOLUME))
+	@$(call setup_volume,$(ADMINER_VOLUME))
 
 define check_requirements
 	if ! command -v docker >/dev/null 2>&1; then\
