@@ -39,6 +39,7 @@ services:
     secrets:
       - ftp_user
       - ftp_password
+    stop_grace_period: 1s
     volumes:
       - wp_data:/home/vsftpd
   mariadb:
