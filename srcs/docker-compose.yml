@@ -1,4 +1,22 @@
 services:
+  adminer:
+    build:
+      args:
+        USER_ID: ${USER_ID}
+        GROUP_ID: ${GROUP_ID}
+      context: ./bonus/adminer
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      USER_ID: ${USER_ID}
+      GROUP_ID: ${GROUP_ID}
+    image: adminer
+    networks:
+      - inception_net
+    restart: unless-stopped
+    volumes:
+      - adminer_data:/var/www/adminer
   ftp-server:
     build:
       args:
@@ -62,6 +80,7 @@ services:
       - "443:443"
     restart: unless-stopped
     volumes:
+      - adminer_data:/var/www/adminer
       - wp_data:/var/www/wordpress
       - static_ws_data:/var/www/static-website
   redis:
@@ -157,6 +176,12 @@ secrets:
     file: ../secrets/wp_user_password.txt
 
 volumes:
+  adminer_data:
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: ${HOME}/data/adminer_data
   db_data:
     driver: local
     driver_opts:
