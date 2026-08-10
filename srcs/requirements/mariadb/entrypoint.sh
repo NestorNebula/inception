@@ -6,7 +6,7 @@ DB_NAME="${DB_NAME}"
 DB_ADMIN="$(cat "${DB_ADMIN_FILE}")"
 DB_ADMIN_PASSWORD="$(cat "${DB_ADMIN_PASSWORD_FILE}")"
 DB_ROOT_PASSWORD="$(cat "${DB_ROOT_PASSWORD_FILE}")"
-INIT_FILE="/var/lib/mysql/init.sql"
+INIT_FILE="/run/mysqld/init.sql"
 
 if [ ! -d /var/lib/mysql/"$DB_NAME" ]; then
 	mariadb-install-db
