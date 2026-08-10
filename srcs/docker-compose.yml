@@ -26,8 +26,6 @@ services:
       USER_ID: ${USER_ID}
       GROUP_ID: ${GROUP_ID}
     image: ftp-server
-    networks:
-      - inception_net
     ports:
       - "20:20"
       - "21:21"
