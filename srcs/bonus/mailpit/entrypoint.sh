@@ -12,4 +12,4 @@ if ! command -v mailpit >/dev/null 2>&1; then
 	rm -rf mailpit-1.30.7
 fi
 
-mailpit --webroot /mailpit
+exec mailpit --webroot /mailpit
