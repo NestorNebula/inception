@@ -77,6 +77,10 @@ define check_requirements
 		echo "docker compose not installed.";\
 		exit 1;\
 	fi
+	if ! docker info >/dev/null 2>&1; then\
+		echo "docker service not running."\
+		exit 1;\
+	fi
 	if [ ! -f $(ENV_FILE) ] || [ ! -d $(SECRETS_DIR) ]; then\
 		echo "Secrets files not available.";\
 		exit 1;\
