@@ -52,12 +52,17 @@ services:
     stop_grace_period: 1s
   mariadb:
     build:
+      args:
+        USER_ID: ${USER_ID}
+        GROUP_ID: ${GROUP_ID}
       context: ./requirements/mariadb
     environment:
       DB_NAME: ${DB_NAME}
       DB_ADMIN_FILE: /run/secrets/db_admin
       DB_ADMIN_PASSWORD_FILE: /run/secrets/db_admin_password
       DB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      USER_ID: ${USER_ID}
+      GROUP_ID: ${GROUP_ID}
     image: mariadb
     healthcheck:
       test: ["CMD-SHELL", "mariadb --user=root --password=\"$$(cat \"$$DB_ROOT_PASSWORD_FILE\")\" --execute='SELECT 1;' >/dev/null 2>&1" ]
