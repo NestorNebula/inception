@@ -42,6 +42,14 @@ services:
     stop_grace_period: 1s
     volumes:
       - wp_data:/home/vsftpd
+  mailpit:
+    build:
+      context: ./bonus/mailpit
+    image: mailpit
+    networks:
+      - inception_net
+    restart: unless-stopped
+    stop_grace_period: 1s
   mariadb:
     build:
       context: ./requirements/mariadb
