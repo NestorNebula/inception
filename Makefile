@@ -32,7 +32,7 @@ down:
 	$(DC) $(DCF) down --remove-orphans $(ARGS)
 
 logs:
-	$(DC) $(DCF) logs
+	$(DC) $(DCF) logs -f
 
 clean:
 	@$(MAKE) down
