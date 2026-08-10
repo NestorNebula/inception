@@ -26,6 +26,8 @@ services:
       USER_ID: ${USER_ID}
       GROUP_ID: ${GROUP_ID}
     image: ftp-server
+    networks:
+      - inception_net
     ports:
       - "20:20"
       - "21:21"
@@ -109,6 +111,8 @@ services:
         GROUP_ID: ${GROUP_ID}
       context: ./bonus/static-website
     image: static-website
+    networks:
+      - inception_net
     restart: on-failure
     volumes:
       - static_ws_data:/home/static_ws_user/static-website
