@@ -1,7 +1,8 @@
 FROM debian:bookworm
 
 RUN apt update && \
-	apt install -y wget php-fpm php-mysql
+	apt install wget ca-certificates php-fpm php-mysql -y --no-install-recommends && \
+	rm -rf /var/lib/apt/lists/*
 
 ARG USER_ID
 ARG GROUP_ID

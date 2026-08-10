@@ -1,7 +1,8 @@
 FROM debian:bookworm
 
 RUN apt update && \
-	apt install nginx openssl -y
+	apt install nginx openssl -y --no-install-recommends && \
+	rm -rf /var/lib/apt/lists/*
 
 ARG DOMAIN_NAME
 

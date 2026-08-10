@@ -1,7 +1,8 @@
 FROM debian:bookworm
 
 RUN apt update && \
-	apt install -y vsftpd db-util
+	apt install vsftpd db-util -y --no-install-recommends && \
+	rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /home/vsftpd && \
 	mkdir -p /var/run/vsftpd/empty
