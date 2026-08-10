@@ -4,7 +4,21 @@ DCF = -f srcs/docker-compose.yml
 
 ENV_FILE = ./srcs/.env
 
+ENV_KEYS = DB_NAME DOMAIN_NAME WP_TITLE USER_ID GROUP_ID
+
 SECRETS_DIR = ./secrets
+
+SECRETS_FILES = db_admin.txt \
+				db_admin_password.txt \
+				db_root_password.txt \
+				ftp_password.txt \
+				ftp_user.txt \
+				wp_admin.txt \
+				wp_admin_email.txt \
+				wp_admin_password.txt \
+				wp_user.txt \
+				wp_user_email.txt \
+				wp_user_password.txt \
 
 VOLUMES_DIR = $(HOME)/data
 DB_VOLUME= $(VOLUMES_DIR)/db_data
@@ -67,6 +81,18 @@ define check_requirements
 		echo "Secrets files not available.";\
 		exit 1;\
 	fi
+	for file in $(SECRETS_FILES); do\
+		if [ ! -f "$(SECRETS_DIR)/$$file" ]; then\
+			echo "Missing secret file: $(SECRETS_DIR)/$$file";\
+			exit 1;\
+		fi;\
+	done
+	for key in $(ENV_KEYS); do\
+		if ! grep "$$key=" $(ENV_FILE) >/dev/null 2>&1; then\
+			echo "Missing environment variable: $$key";\
+			exit 1;\
+		fi;\
+	done
 	$(eval DOMAIN_NAME = ""$(shell grep DOMAIN_NAME= ${ENV_FILE} | sed "s/DOMAIN_NAME=//"))
 	if [ -z $(DOMAIN_NAME) ]; then\
 		echo "Domain name not found in .env file.";\
