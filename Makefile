@@ -92,7 +92,7 @@ define check_requirements
 		fi;\
 	done
 	for key in $(ENV_KEYS); do\
-		if ! grep "$$key=" $(ENV_FILE) >/dev/null 2>&1; then\
+		if ! grep "^$$key=" $(ENV_FILE) >/dev/null 2>&1; then\
 			echo "Missing environment variable: $$key";\
 			exit 1;\
 		fi;\
