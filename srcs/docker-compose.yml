@@ -111,8 +111,6 @@ services:
         GROUP_ID: ${GROUP_ID}
       context: ./bonus/static-website
     image: static-website
-    networks:
-      - inception_net
     restart: on-failure
     volumes:
       - static_ws_data:/home/static_ws_user/static-website
