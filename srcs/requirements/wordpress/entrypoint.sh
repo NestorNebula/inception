@@ -29,6 +29,16 @@ if [ ! -f /var/www/wordpress/wp-config.php ]; then
 	su www-data -s /bin/bash -c "wp user create \"$WP_USER\"  \"$WP_USER_EMAIL\" --user_pass=\"$WP_USER_PASSWORD\""
 
 	su www-data -s /bin/bash -c "wp plugin install redis-cache --activate"
+	
+	su www-data -s /bin/bash -c "wp plugin install wp-mail-smtp --activate"
+
+	su www-data -s /bin/bash -c "wp wp-mail-smtp setup \
+		--mail.from_email=noreply@'${DOMAIN_NAME}' \
+		--mail.from_name=Inception \
+		--mail.mailer=smtp \
+		--smtp.host=mailpit \
+		--smtp.port=1025 \
+		--smtp.auth=0"
 
 	su www-data -s /bin/bash -c "wp config set WP_REDIS_HOST redis"
 	
