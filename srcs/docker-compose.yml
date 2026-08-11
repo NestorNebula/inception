@@ -11,7 +11,7 @@ services:
     image: adminer
     networks:
       - inception_net
-    restart: unless-stopped
+    restart: on-failure
     volumes:
       - adminer_data:/var/www/adminer
   ftp-server:
@@ -32,7 +32,7 @@ services:
       - "20:20"
       - "21:21"
       - "21100-21110:21100-21110"
-    restart: unless-stopped
+    restart: on-failure
     secrets:
       - ftp_user
       - ftp_password
@@ -45,7 +45,7 @@ services:
     image: mailpit
     networks:
       - inception_net
-    restart: unless-stopped
+    restart: on-failure
     stop_grace_period: 1s
   mariadb:
     build:
@@ -70,7 +70,7 @@ services:
       - db_admin
       - db_admin_password
       - db_root_password
-    restart: unless-stopped
+    restart: on-failure
     volumes:
       - db_data:/var/lib/mysql
   nginx:
@@ -87,7 +87,7 @@ services:
       - inception_net
     ports:
       - "443:443"
-    restart: unless-stopped
+    restart: on-failure
     volumes:
       - adminer_data:/var/www/adminer
       - wp_data:/var/www/wordpress
@@ -103,7 +103,7 @@ services:
     image: redis
     networks:
       - inception_net
-    restart: unless-stopped
+    restart: on-failure
   static-website:
     build:
       args:
@@ -151,7 +151,7 @@ services:
       - wp_user
       - wp_user_email
       - wp_user_password
-    restart: unless-stopped
+    restart: on-failure
     volumes:
       - wp_data:/var/www/wordpress
 
