@@ -26,7 +26,7 @@ This project's goal is to discover Docker and docker compose by setting up a sma
 
 Before starting the project and creating the infrastructure, you need to make sure the necessary secrets and environment variables are available to the project.
 
-The secrets should be located in the `~/secrets` repository on the machine running this project. The environment variables must be located in the `~/.env` file on the machine running this project.
+The secrets should be located in the `~/secrets` directory on the machine running this project. The environment variables must be located in the `~/.env` file on the machine running this project.
 
 You can change these values in the `Makefile`.
 
