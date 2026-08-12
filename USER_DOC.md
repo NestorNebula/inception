@@ -49,7 +49,7 @@ This should start the project and the docker infrastructure. This might take som
 Once started, you have multiple ways to stop the project.
 
 - `make stop`: This command will stop the containers, they can then be restarted by `make start`.
-- `make down`/`make clean`: These commands will stop and remove the containers and their images. You can then restart the project by doing a `make up`.
+- `make down`/`make clean`: These commands will stop and remove the containers. You can then restart the project by doing a `make up`.
 - `make fclean`: This is a dangerous command. It will basically act as a project reset. Stopping and removing containers, images and docker volumes. The host directories containing the volumes data will be deleted as well. This also removes the `secrets` directory and the `.env` file. Use with caution.
 
 Considering every possible command, if you want to start fresh, you can do a `make re`, which is the equivalent of a `make fclean` followed by a `make all` (`make`).
