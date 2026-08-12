@@ -17,7 +17,7 @@ _This project has been created as part of the 42 curriculum by nhoussie._
 
 ## Description
 
-This project's goal is to discover Docker and docker compose by setting up a small infrastructure composed of different services.
+This project's goal is to discover Docker and Docker Compose by setting up a small infrastructure composed of different services.
 
 ## Instructions
 
@@ -42,7 +42,7 @@ Once you are ready, run `make` from the project's root directory. If everything 
 
 The [docker documentation](https://docs.docker.com/) is useful to manage the infrastructure.
 
-The [Learn Docker, from the beginning series](https://softchris.github.io/pages/docker-one.html) is a great resource to understand Docker and docker compose.
+The [Learn Docker, from the beginning series](https://softchris.github.io/pages/docker-one.html) is a great resource to understand Docker and Docker Compose.
 
 AI was mainly used for concept reformulation and quality review of the project's code and documentation.
 
