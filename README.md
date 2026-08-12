@@ -86,7 +86,7 @@ This project assumes that secrets are stored in a `secrets` directory and that e
 
 A Docker Network is an isolated network shared by one or multiple containers while the Host Network shares the host machine's network.
 
-In this project, the services communicates with each other through a dedicated Docker Network.
+In this project, the services communicate with each other through a dedicated Docker Network.
 
 - Docker Volumes vs Bind Mounts
 
