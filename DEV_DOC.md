@@ -109,7 +109,7 @@ Once containers are [up and running](#project-build), you can manage them via di
 - `make start`/`docker compose start` will restart stopped containers
 - `make down`/`docker compose down` will stop and remove the containers
 
-Each `make` command can be used with `ARGS`. For example:
+Each `make` command listed in the [manage containers section](#manage-containers) can be used with `ARGS`. For example:
 
 ```sh
 make stop ARGS=mailpit
