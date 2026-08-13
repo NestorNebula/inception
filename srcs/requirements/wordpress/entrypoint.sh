@@ -15,6 +15,7 @@ WP_USER_EMAIL="$(cat "${WP_USER_EMAIL_FILE}")"
 WP_ADMIN_PASSWORD="$(cat "${WP_ADMIN_PASSWORD_FILE}")"
 WP_USER_PASSWORD="$(cat "${WP_USER_PASSWORD_FILE}")"
 
+mkdir -p /var/www/wordpress
 cd /var/www/wordpress
 if [ ! -f /var/www/wordpress/wp-config.php ]; then
 	chown -R www-data:www-data /var/www
