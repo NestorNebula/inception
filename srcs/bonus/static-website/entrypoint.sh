@@ -9,4 +9,3 @@ for file in *; do
 	fi
 done
 cd ..
-rm -rf files
